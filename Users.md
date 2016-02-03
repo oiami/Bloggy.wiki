@@ -2,8 +2,74 @@
 ## GET users base URL
 `http://82.196.6.142:5000/users/{user_id}`
 
+|Parameter    |Required  | Description |
+|-------------|:--------:|-------------|
+|id           |No        |If user ID is provided, the specific user data will be return. Otherwise return all users' data in a list|
+
+### Example
+#### Request
+#### Response
+```sh
+[
+    {   
+        firstname: "Claus",
+        email: "claus@example.com",
+        password: "newpass",
+        id: 1,
+        lastname: "Muller-Fischer",
+        username: "claus123"
+    },
+    {
+        firstname: "Fischer",
+        email: "anna@examp.com",
+        password: "soqyovlk",
+        id: 2,
+        lastname: "Anna",
+        username: "anna456"
+    }
+]
+```
+OR (if ID provided)
+```sh
+{   
+    firstname: "Claus",
+    email: "claus@example.com",
+    password: "newpass",
+    id: 1,
+    lastname: "Muller-Fischer",
+    username: "claus123"
+}
+```
+
 ## POST /users
 Create user data
+### Example
+#### Request
+```perl
+use JSON;
+use HTTP::Request::Common qw/GET POST PUT DELETE/;
+use LWP::UserAgent;
+use Data::Dumper;
+
+my $new_userdata = {
+    username  => 'Ammy123',
+    password  => 'PassWort',
+    firstname => 'Ammy',
+    lastname  => 'Muller',
+    email     => 'ammy123@example.com',
+};
+
+my $json_data = to_json($new_userdata);
+
+my $ua = LWP::UserAgent->new;
+
+my $response = $ua->request(POST 'http://82.196.6.142:5000/users',
+    'Content_Type' => 'application/json',
+    'Content' => $json_data,
+    'Authorization' => 'Basic '.$new_userdata->{username} . $new_userdata->{password}, 
+);
+```
+
 ## PUT /users/:id
 Update user data
 ``` perl
@@ -13,14 +79,14 @@ use LWP::UserAgent;
 use Data::Dumper;
 
 my $new_userdata = {
-    username  => 'username',
+    username  => 'claus123',
     password  => 'password',
     user => {
-        firstname => 'Foo',
-        lastname  => 'Bar',
-        email     => 'user123@example.com',
-        username  => 'username',
-        password  => 'newpass'
+        firstname => 'Claus',
+        lastname  => 'Muller-Fischer',
+        email     => 'claus@example.com',
+        username  => 'claus123',
+        password  => 'newpassword456'
     }
 };
 
