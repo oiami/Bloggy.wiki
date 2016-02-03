@@ -51,7 +51,7 @@ use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
 use Data::Dumper;
 
-my $new_userdata = {
+my $userdata = {
     username  => 'Ammy123',
     password  => 'PassWort',
     firstname => 'Ammy',
@@ -59,17 +59,22 @@ my $new_userdata = {
     email     => 'ammy123@example.com',
 };
 
-my $json_data = to_json($new_userdata);
+my $json_data = to_json($userdata);
 
 my $ua = LWP::UserAgent->new;
 
 my $response = $ua->request(POST 'http://82.196.6.142:5000/users',
-    'Content_Type' => 'application/json',
-    'Content' => $json_data,
-    'Authorization' => 'Basic '.$new_userdata->{username} . $new_userdata->{password}, 
+    'Content_Type'  => 'application/json',
+    'Content'       => $json_data,
+    'Authorization' => 'Basic '.$userdata->{username} . $userdata->{password}, 
 );
 ```
-
+#### Response
+```sh
+{
+    "message":"Data is valid and created"
+}
+```
 ## PUT /users/:id
 Update user data
 ``` perl
