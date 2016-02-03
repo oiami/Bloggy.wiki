@@ -1,5 +1,5 @@
 # Blog User
-## GET users base URL
+## GET /users
 `http://82.196.6.142:5000/users/{user_id}`
 
 ### Parameters
