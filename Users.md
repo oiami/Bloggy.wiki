@@ -2,6 +2,8 @@
 ## GET users base URL
 `http://82.196.6.142:5000/users/{user_id}`
 
+### Parameters
+
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
 |id           |No        |If user ID is provided, the specific user data will be return. Otherwise return all users' data in a list|
@@ -43,6 +45,15 @@ OR (If ID provided)
 
 ## POST /users
 Create user data
+### Parameters
+|Parameter    |Required  | Description |
+|-------------|:--------:|-------------|
+|username     |Yes       |Username to register|
+|password     |Yes       |Password must contain both character and number|
+|firstname    |Yes       |Name of the user    |
+|lastname     |Yes       |Last name           |
+|email        |Yes       |email of user should be unique and isn't registered on the system before|
+
 ### Example
 #### Request
 ```perl
@@ -76,6 +87,16 @@ my $response = $ua->request(POST 'http://82.196.6.142:5000/users',
 ```
 ## PUT /users/:id
 Update user data
+### Parameters
+|Parameter    |Required  | Description |
+|-------------|:--------:|-------------|
+|id           |Yes       | ID of user that needs to be updated|
+|username     |Yes       | username for authentication|
+|password     |Yes       | password for authentication|
+|user         |Yes       | user data in a hash reference or object which contain new user's data to update|
+
+### Example
+#### Request
 ``` perl
 use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
@@ -112,6 +133,11 @@ my $response = $ua->request(PUT 'http://82.196.6.142:5000/users/1',
 
 ## DELETE /users/:id
 Delete user data
+### Parameter
+|Parameter    |Required  | Description |
+|-------------|:--------:|-------------|
+|username
+### Request
 
 ```perl
 use JSON;
