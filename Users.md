@@ -10,6 +10,14 @@
 
 ### Example
 #### Request
+```perl
+use HTTP::Request::Common qw/GET POST PUT DELETE/;
+use LWP::UserAgent;
+
+my $ua = LWP::UserAgent->new;
+
+my $response = $ua->request(GET 'http://82.196.6.142:5000/users');
+```
 #### Response
 ```sh
 [
