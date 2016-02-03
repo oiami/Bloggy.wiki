@@ -91,8 +91,8 @@ Update user data
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
 |id           |Yes       | ID of user that needs to be updated|
-|username     |Yes       | username for authentication|
-|password     |Yes       | password for authentication|
+|username     |Yes       | username for verification          |
+|password     |Yes       | password for verification          |
 |user         |Yes       | user data in a hash reference or object which contain new user's data to update|
 
 ### Example
@@ -136,7 +136,9 @@ Delete user data
 ### Parameter
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
-|username
+|id           |Yes       |ID of user to be removed  |
+|username     |Yes       |Username for verification |
+|password     |Yes       |Password for verification |
 ### Request
 
 ```perl
