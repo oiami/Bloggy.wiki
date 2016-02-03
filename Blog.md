@@ -87,15 +87,15 @@ my $response = $ua->request(POST 'http://82.196.6.142:5000/blogs',
     "message":"Blog data is valid and created"
 }
 ```
-## PUT /users/:id
-Update blog data
+## PUT /blogs/:id
+Update a blog data
 ### Parameters
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
-|id           |Yes       | ID of user that needs to be updated|
+|id           |Yes       | ID of blog that needs to be updated|
 |username     |Yes       | username for verification          |
 |password     |Yes       | password for verification          |
-|user         |Yes       | user data in a hash reference or object which contain new user's data to update|
+|user         |Yes       | user data in a hash reference or json object which contain new blog's data to update|
 
 ### Example
 #### Request
@@ -104,41 +104,38 @@ use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
 
-my $new_userdata = {
-    username  => 'claus123',
-    password  => 'password',
-    user => {
-        firstname => 'Claus',
-        lastname  => 'Muller-Fischer',
-        email     => 'claus@example.com',
-        username  => 'claus123',
-        password  => 'newpassword456'
-    }
+my $new_blogdata = {
+    username => 'anna456',
+    password => 'soqyovlk', 
+    blog => {
+        title => 'Super Easy Cooking Menu',
+        url   => 'easycookingmenu',
+    },
 };
 
-my $json_data = to_json($new_userdata);
+my $json_data = to_json($new_blogdata);
 
 my $ua = LWP::UserAgent->new;
 
-my $response = $ua->request(PUT 'http://82.196.6.142:5000/users/1',
+my $response = $ua->request(PUT 'http://82.196.6.142:5000/blogs/1',
     'Content_Type'  => 'application/json',
     'Content'       => $json_data,
-    'Authorization' => 'Basic '.$new_userdata->{username} . $new_userdata->{password}, 
+    'Authorization' => 'Basic '.$new_blogdata->{username} . $new_blogdata->{password}, 
 );
 ```
-#### Responose
+#### Response
 ```sh
 {
-    "message":"User data is updated"
+    "message":"Blog data is updated"
 }
 ```
 
-## DELETE /users/:id
-Delete user data
+## DELETE /blogs/:id
+Delete a blog data
 ### Parameter
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
-|id           |Yes       |ID of user to be removed  |
+|id           |Yes       |ID of blog to be removed  |
 |username     |Yes       |Username for verification |
 |password     |Yes       |Password for verification |
 ### Request
