@@ -29,7 +29,7 @@
     }
 ]
 ```
-OR (if ID provided)
+OR (If ID provided)
 ```sh
 {   
     firstname: "Claus",
@@ -49,7 +49,6 @@ Create user data
 use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
-use Data::Dumper;
 
 my $userdata = {
     username  => 'Ammy123',
@@ -81,7 +80,6 @@ Update user data
 use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
-use Data::Dumper;
 
 my $new_userdata = {
     username  => 'claus123',
@@ -104,10 +102,35 @@ my $response = $ua->request(PUT 'http://82.196.6.142:5000/users/1',
     'Content'       => $json_data,
     'Authorization' => 'Basic '.$new_userdata->{username} . $new_userdata->{password}, 
 );
-
-print Dumper($response);
 ```
+#### Responose
+```sh
+{
+    "message":"User data is updated"
+}
+```
+
 ## DELETE /users/:id
 Delete user data
 
+```perl
+use JSON;
+use HTTP::Request::Common qw/GET POST PUT DELETE/;
+use LWP::UserAgent;
 
+my $userdata = {
+    username  => 'Ammy123',
+    password  => 'PassWort',
+};
+
+my $json_data = to_json($userdata);
+
+my $ua = LWP::UserAgent->new;
+
+my $response = $ua->request(DELETE 'http://82.196.6.142:5000/users/5',
+    'Content_Type'  => 'application/json',
+    'Content'       => $json_data,
+    'Authorization' => 'Basic '.$userdata->{username} . $userdata->{password}, 
+);
+
+```
