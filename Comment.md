@@ -1,7 +1,7 @@
 # ​Comment
 User can view comment of the post, give comments to a post, update and delete comment under the post.
 ## GET /posts/:post_id/comments/{comment_id}
-
+View all or a specific comment on the post.
 `http://82.196.6.142:5000/posts/:post_id/comments/{comment_id}`
 
 ### Parameters
@@ -49,15 +49,15 @@ If ID of the comment is provided
     author: 1
 }
 ```
-## POST /posts/:blog_id/posts
-Creates a new post under specific blog ID.
+## POST /posts/:post_id/comments
+Creates a new comment under a post.
 ### Parameters
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
+|post_id      |Yes       |ID of the post that needs to give a comment|
+|comment      |Yes       |Comment to the post in a hash reference or JSON object which contains content of the comment|
 |username     |Yes       |Username     |
 |password     |Yes       |Password     |
-|blog_id      |Yes       |ID of the blog that needs to create post|
-|post         |Yes       |Post data contains title and content of the post|
 
 ### Example
 #### Request
@@ -66,41 +66,40 @@ use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
 
-my $postdata =  {
-    post => { 
-        title    => 'Chicken Ramen',
-        Content  => 'These are ingredients of Chicken Ramen',
+my $commentdata =  {
+    comment  => { 
+        content => 'This looks tasty!',
     },
-    username => 'anna456',
-    password => 'soqyovlk'
+    username => 'claus123',
+    password => 'newpass456'
 };
 
-my $json_data = to_json($postdata);
+my $json_data = to_json($commentdata);
 
 my $ua = LWP::UserAgent->new;
 
-my $response = $ua->request(POST 'http://82.196.6.142:5000/blogs/1/posts',
+my $response = $ua->request(POST 'http://82.196.6.142:5000/posts/2/comments',
     'Content_Type'  => 'application/json',
     'Content'       => $json_data,
-    'Authorization' => 'Basic '.$postdata->{username} . $postdata->{password}, 
+    'Authorization' => 'Basic '.$commentdata->{username} . $commentdata->{password}, 
 );
 ```
 #### Response
 ```sh
 {
-    "message":"Post data is valid and created"
+    "message":"Comment data is valid and created"
 }
 ```
-## PUT /blogs/:blog_id/posts/:post_id
-Update a blog data
+## PUT /posts/:post_id/comments/:comment_id
+Edits a comment on a post.
 ### Parameters
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
-|blog_id      |Yes       | ID of blog which a post needs to be updated|
-|post_id      |Yes       | ID of the post which needs to be update |
+|post_id      |Yes       | ID of post which a comment needs to be edited|
+|comment_id   |Yes       | ID of the comment which needs to be edited |
 |username     |Yes       | Username for verification          |
 |password     |Yes       | Password for verification          |
-|post         |Yes       | Post data in a hash reference or JSON object which contain new post's data to update contains title and content|
+|comment      |Yes       | Comment data in a hash reference or JSON object which contains new comment's data to update|
 
 ### Example
 #### Request
@@ -109,39 +108,38 @@ use JSON;
 use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
 
-my $new_postdata = {
-    username => 'anna456',
-    password => 'soqyovlk', 
-    post => {
-        title   => 'Japanese Teriyaki Chicken',
-        content => 'Soy sauce is one of ingredients',
+my $new_comment = {
+    username => 'claus123',
+    password => 'newpass456', 
+    comment => {
+        content => 'This looks super tasty!',
     },
 };
 
-my $json_data = to_json($new_postdata);
+my $json_data = to_json($new_comment);
 
 my $ua = LWP::UserAgent->new;
 
-my $response = $ua->request(PUT 'http://82.196.6.142:5000/blogs/1/posts/3',
+my $response = $ua->request(PUT 'http://82.196.6.142:5000/posts/2/comments/3',
     'Content_Type'  => 'application/json',
     'Content'       => $json_data,
-    'Authorization' => 'Basic '.$new_postdata->{username} . $new_postdata->{password}, 
+    'Authorization' => 'Basic '.$new_comment->{username} . $new_comment->{password}, 
 );
 ```
 #### Response
 ```sh
 {
-    "message":"Post data is updated"
+    "message":"Comment data is updated"
 }
 ```
 
-## DELETE /blogs/:blog_id/posts/:post_id
-Delete a post data.
+## DELETE /posts/:post_id/comment/:comment_id
+Delete a comment data.
 ### Parameter
 |Parameter    |Required  | Description |
 |-------------|:--------:|-------------|
-|blog_id      |Yes       |ID of blog which post needs to be removed |
-|post_id      |Yes       |ID of post which needs to be removed  |
+|post_id      |Yes       |ID of post which comment needs to be removed |
+|comment_id   |Yes       |ID of comment which needs to be removed  |
 |username     |Yes       |Username for verification |
 |password     |Yes       |Password for verification |
 ### Request
@@ -152,15 +150,15 @@ use HTTP::Request::Common qw/GET POST PUT DELETE/;
 use LWP::UserAgent;
 
 my $userdata = {
-    username => 'anna456',
-    password => 'soqyovlk',
+    username => 'claus123',
+    password => 'newpass456',
 };
 
 my $json_data = to_json($userdata);
 
 my $ua = LWP::UserAgent->new;
 
-my $response = $ua->request(DELETE 'http://82.196.6.142:5000/blogs/1/posts/3',
+my $response = $ua->request(DELETE 'http://82.196.6.142:5000/posts/2/comments/3',
     'Content_Type'  => 'application/json',
     'Content'       => $json_data,
     'Authorization' => 'Basic '.$userdata->{username} . $userdata->{password}, 
